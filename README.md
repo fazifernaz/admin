@@ -1,52 +1,48 @@
 # NemuKos Admin Panel (`admin`)
 
-**NemuKos Admin Panel** adalah aplikasi portal administrasi dan pengawasan terpusat untuk ekosistem *marketplace* **NemuKos**. Panel ini terhubung langsung ke database `db_nemukos1` dan berjalan berdampingan dengan repositori utama [**`fazifernaz/nemukos1`**](https://github.com/fazifernaz/nemukos1) untuk memvalidasi kelayakan properti kos yang didaftarkan mitra pemilik kos, memantau arus transaksi Rekening Bersama (**NemuPay**), mengelola akun pengguna multi-peran, menyusun laporan keuangan, serta merekam jejak audit sistem secara otomatis.
+**NemuKos Admin Panel** adalah aplikasi portal administrasi dan pengawasan terpusat untuk ekosistem *marketplace* **NemuKos**. Panel ini terhubung langsung ke database `db_nemukos1` dan berjalan berdampingan dengan repositori utama [**`fazifernaz/nemukos1`**](https://github.com/fazifernaz/nemukos1) untuk memvalidasi kelayakan properti kos yang didaftarkan mitra pemilik kos, memantau arus transaksi Rekening Bersama, mengelola akun pengguna multi-peran, menyusun laporan keuangan, serta merekam jejak audit sistem secara otomatis.
 
 ## Prasyarat
 
-* **Laragon** sudah terpasang dengan layanan **Apache** dan **MySQL** dalam status aktif (*Running*).
+* - Apache 2.4.68 - MySQL 8.4.3 atau lebih baru (mendukung SRID 4326 dan collation MySQL 8). - Mailpit 1.22.3 Disarankan menggunakan laragon **[Download Laragon Official](https://laragon.org/download)**
 
-* **Aplikasi Utama NemuKos (`nemukos1`) sudah terpasang** di dalam direktori `C:\laragon\www\nemukos1\` agar fitur pratinjau foto properti (`../nemukos1/uploads/`) dan cetak bukti pembayaran (`../nemukos1/receipt.php`) terhubung sempurna.
+* Pastikan **Prototipe Aplikasi/website Utama **[NemuKos 'nemukos1'](https://github.com/fazifernaz/nemukos1)** sudah terpasang** di dalam direktori `C:\laragon\www\nemukos1\`
 
-* **Database `db_nemukos1`** sudah dibuat dan diimpor melalui phpMyAdmin (file SQL tersedia pada folder `Database` di repositori [**`fazifernaz/nemukos1`**](https://github.com/fazifernaz/nemukos1)).
+*  Pastikan file **[`Database` db_nemukos1](https://github.com/fazifernaz/nemukos1/tree/main/Database)** sudah dibuat dan diimpor melalui phpMyAdmin (file SQL tersedia pada folder `Database` di repositori [**`fazifernaz/nemukos1`**](https://github.com/fazifernaz/nemukos1)).
 
-* **Web Browser** modern dengan koneksi internet aktif untuk memuat **Tailwind CSS (CDN)**, **Font Awesome**, dan **Chart.js**.
+* Pastikan Koneksi internet aktif saat membuka web di browser untuk memuat pustaka **Tailwind CSS (CDN)**, **Font Awesome**, dan **Chart.js**.
 
 ## Cara Pemasangan & Menjalankan Panel Admin
 
-Berdasarkan struktur path di dalam kode (`../nemukos1/...`), folder **`admin`** ditempatkan **sejajar** dengan folder **`nemukos1`** di dalam web root Laragon (`C:\laragon\www\`). Ikuti langkah-langkah berikut:
+Setelah database `db_nemukos1` siap, ikuti langkah berikut untuk memasang file kode/codingan aplikasi untuk role admin:
 
-1. Buka **File Explorer** dan arahkan ke direktori web root Laragon:
-
-   ```
+1. Buka **File Explorer** di Windows dan arahkan ke direktori web root Laragon:
+   ```text
    This PC > Windows (C:) > laragon > www
    ```
+2. Buat folder baru di dalam `C:\laragon\www\` dengan nama **`admin`** (sehingga path lengkapnya menjadi `This PC > Windows C:\laragon\www\admin`).
+3.Kembali ke halaman utama repositori **[`fazifernaz/admin`](https://github.com/fazifernaz/admin)**, klik tombol hijau **`<> Code`** lalu klik logo **Download**, notes: download semua file meliputi:
+   * **[index.php](https://github.com/fazifernaz/admin/blob/main/index.php)**
 
-2. Buat folder baru di dalam `C:\laragon\www\` dengan nama **`admin`** (sehingga posisinya sejajar dengan folder `C:\laragon\www\nemukos1`).
+   * **[login.php](https://github.com/fazifernaz/admin/blob/main/login.php)** & **[logout.php](https://github.com/fazifernaz/admin/blob/main/logout.php)**
 
-3. Buka repositori [**`fazifernaz/admin`**](https://github.com/fazifernaz/admin), klik tombol hijau **`<> Code` > `Download ZIP`**, lalu ekstrak hasil unduhan tersebut.
+   * **[koneksi.php](https://github.com/fazifernaz/admin/blob/main/koneksi.php)**
 
-4. Salin dan tempel (*copy-paste*) seluruh file PHP ke dalam folder `C:\laragon\www\admin\`, meliputi:
+   * **[users.php](https://github.com/fazifernaz/admin/blob/main/users.php)**
 
-   * `index.php` (Dashboard Infografis & Analitik)
+   * **[transactions.php](https://github.com/fazifernaz/admin/blob/main/transactions.php)**
 
-   * `login.php` & `logout.php` (Autentikasi Portal Admin)
+   * **[categories.php](https://github.com/fazifernaz/admin/blob/main/categories.php)**
 
-   * `koneksi.php` (Koneksi PDO ke database `db_nemukos1`)
+   * **[reports.php](https://github.com/fazifernaz/admin/blob/main/reports.php)**
 
-   * `users.php` (Manajemen Pengguna & Verifikasi Mitra)
+   * **[settings.php](https://github.com/fazifernaz/admin/blob/main/settings.php)**
 
-   * `transactions.php` (Monitoring Arus Transaksi & Rekber)
+   *  **[audit_logs.php](https://github.com/fazifernaz/admin/blob/main/audit_logs.php)**
 
-   * `categories.php` (Validasi Kelayakan & Kategori Kos)
+4. Setelah selesai mendownload semua file dan folder codingan tadi pindahkan file dan folder codingan aplikasi nya ke `C:\laragon\www\nemukos1`
 
-   * `reports.php` (Laporan Keuangan & Kinerja Mitra)
-
-   * `settings.php` (Pengaturan Sistem, Biaya Layanan & Maintenance Mode)
-
-   * `audit_logs.php` (Catatan System Audit Trail)
-
-5. Pastikan konfigurasi di dalam `C:\laragon\www\admin\koneksi.php` sudah sesuai dengan pengaturan MySQL Laragon Anda (`host: localhost`, `dbname: db_nemukos1`, `user: root`, `pass: ''`).
+5. Kemudian lakukan start pada apk Laragon agar bisa mengakses web tersebut
 
 6. Buka browser Anda dan akses halaman login Panel Admin melalui alamat:
 
