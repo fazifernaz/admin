@@ -52,17 +52,17 @@ Setelah database `db_nemukos1` siap, ikuti langkah berikut untuk memasang file k
 
 ## Fitur Utama Panel Admin
 
-### 1. Autentikasi Portal Admin & Keamanan (`login.php`, `logout.php`, `koneksi.php`)
+### 1. Autentikasi Portal Admin & Keamanan 
 
 * **Validasi Hak Akses Khusus:** Hanya akun pada tabel `users` dengan `role = 'admin'` dan `status = 'Active'` yang dapat masuk ke sistem.
 
 * **Proteksi CAPTCHA Matematika:** Dilengkapi verifikasi penjumlahan dua angka acak berbasis sesi PHP pada halaman login untuk mencegah akses otomatis (*spam/bot*), serta pembaruan waktu `last_login` secara otomatis.
 
-### 2. Dashboard Infografis & Analitik (`index.php`)
+### 2. Dashboard Infografis & Analitik 
 
-* **3 Metrik Utama Platform:** Menampilkan akumulasi **Total Omzet Bersih** platform (berdasarkan pengaturan `fee_api`), **Total Pendapatan Mitra**, dan **Rata-Rata Harga Kos** aktif (`Approved`).
+* **Metrik Utama Platform:** Menampilkan akumulasi **Total Omzet Bersih** platform (berdasarkan pengaturan `fee_api`), **Total Pendapatan Mitra**, dan **Rata-Rata Harga Kos** aktif (`Approved`).
 
-* **Visualisasi Grafik Interaktif (`Chart.js`):**
+* **Visualisasi Grafik Interaktif:**
 
   * *Grafik Transaksi Harian:* Pergerakan omzet transaksi berhasil & cair selama 7 hari aktif terakhir.
 
@@ -72,7 +72,7 @@ Setelah database `db_nemukos1` siap, ikuti langkah berikut untuk memasang file k
 
 * **Papan Peringkat Top 5:** Menampilkan **Top 5 Kos Paling Sering Disewakan** serta **Top Pendapatan Mitra Kos** dari transaksi yang telah selesai dan dicairkan.
 
-### 3. Moderasi & Validasi Kelayakan Kos (`categories.php`)
+### 3. Moderasi & Validasi Kelayakan Kos 
 
 * **Filter Kategori & Status Validasi:** Menyaring daftar properti berdasarkan tipe (`Putra`, `Putri`, `Campur`), status kelayakan (`Pending`, `Approved`, `Rejected`), maupun pencarian nama kos, alamat, dan kontak mitra.
 
@@ -80,29 +80,19 @@ Setelah database `db_nemukos1` siap, ikuti langkah berikut untuk memasang file k
 
 * **Aksi Validasi, Penolakan & Penghapusan:** Admin dapat menyetujui kos agar tayang di katalog utama (`Approved`), menolak pengajuan disertai alasan penolakan (`Rejected`), atau menghapus kos beserta ulasan dan file foto lokalnya.
 
-### 4. Manajemen Pengguna Multi-Peran (`users.php`)
+### 4. Manajemen Pengguna Multi-Peran 
 
-* **Pengelolaan Akun Terpisah per Tab:** Mengelola akun **Pembeli / Mahasiswa (`student`)**, **Penjual / Mitra (`seller`)**, dan **Tim Admin (`admin`)** lengkap dengan fitur pencarian, filter status (`Active`, `Suspended`, `Banned`), dan paginasi.
+* **Pengelolaan Akun Terpisah per Tab:** Mengelola akun **Pembeli / Mahasiswa (`student`)**, **Penjual / Mitra (`seller`)**, dan **Tim Admin (`admin`)** lengkap dengan fitur pencarian, filter status (`Active`, `Suspended`, `Banned` dan `Delete`).
 
 * **Kontrol Keamanan & Verifikasi:** Mendukung penambahan akun baru, edit profil, reset kata sandi, verifikasi mitra (`is_verified`), penangguhan (*Suspend*), pemblokiran (*Ban*), pemulihan akun, hingga ekspor data pengguna ke format **CSV**.
 
-### 5. Monitoring Arus Transaksi & Rekber (`transactions.php`)
+### 5. Monitoring Arus Transaksi & Rekber 
 
 * **Pemantauan Dana Escrow (*View-Only*):** Memantau status transaksi penyewaan mulai dari dana ditahan menunggu *check-in* (`Pending`), dicairkan ke mitra (`Released`), hingga pengembalian dana (`Refunded`).
 
-* **Tautan Bukti Pembayaran Resmi:** Terhubung langsung ke halaman kuitansi `../nemukos1/receipt.php` beserta kode referensi struk (`NMK-REC-...`) untuk setiap transaksi berstatus `Paid`.
+* **Tautan Bukti Pembayaran Resmi:** Terhubung langsung ke halaman kuitansi `../nemukos1/receipt.php` beserta kode referensi struk untuk setiap transaksi.
 
-### 6. Laporan Keuangan & Kinerja Mitra (`reports.php`)
 
-* **Statistik Kinerja per Penjual:** Merangkum total transaksi, transaksi sukses (cair), gagal/pending, refund, serta estimasi pendapatan bersih untuk setiap mitra pemilik kos.
-
-* **Rincian Potongan Biaya Layanan (`fee_api`) & Ekspor CSV:** Menampilkan rincian pemotongan biaya layanan aplikasi pada setiap transaksi lunas serta menyediakan tombol unduh laporan dalam format **CSV**.
-
-### 7. Pengaturan Sistem & Audit Trail (`settings.php`, `audit_logs.php`)
-
-* **Konfigurasi Dinamis (`settings.php`):** Mengubah nama situs (`site_name`), label payment gateway, besaran biaya layanan aplikasi per transaksi (`fee_api`), serta mengaktifkan/menonaktifkan **Mode Perawatan (`maintenance_mode`)**.
-
-* **System Audit Trail (`audit_logs.php`):** Menampilkan 100 catatan riwayat aktivitas terbaru (waktu kejadian, aktor pengguna, peran, detail aksi, dan alamat IP) yang tercatat otomatis saat admin melakukan perubahan sistem maupun moderasi kos.
 
 ### Akses login/masuk ke website/aplikasi
 Silahkan pakai akun yang telah disiapkan dibawah ini untuk bisa masuk sebagai admin
