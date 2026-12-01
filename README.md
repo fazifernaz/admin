@@ -40,7 +40,7 @@ Setelah database `db_nemukos1` siap, ikuti langkah berikut untuk memasang file k
 
    *  **[audit_logs.php](https://github.com/fazifernaz/admin/blob/main/audit_logs.php)**
 
-4. Setelah selesai mendownload semua file dan folder codingan tadi pindahkan file dan folder codingan aplikasi nya ke `C:\laragon\www\nemukos1`
+4. Setelah selesai mendownload semua file dan folder codingan tadi pindahkan file dan folder codingan aplikasi nya ke `C:\laragon\www\admin`
 
 5. Kemudian lakukan start pada apk Laragon agar bisa mengakses web tersebut
 
