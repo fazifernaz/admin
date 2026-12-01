@@ -107,3 +107,10 @@ Berdasarkan struktur path di dalam kode (`../nemukos1/...`), folder **`admin`** 
 * **Konfigurasi Dinamis (`settings.php`):** Mengubah nama situs (`site_name`), label payment gateway, besaran biaya layanan aplikasi per transaksi (`fee_api`), serta mengaktifkan/menonaktifkan **Mode Perawatan (`maintenance_mode`)**.
 
 * **System Audit Trail (`audit_logs.php`):** Menampilkan 100 catatan riwayat aktivitas terbaru (waktu kejadian, aktor pengguna, peran, detail aksi, dan alamat IP) yang tercatat otomatis saat admin melakukan perubahan sistem maupun moderasi kos.
+
+### Akses login/masuk ke website/aplikasi
+Silahkan pakai akun yang telah disiapkan dibawah ini untuk bisa masuk sebagai admin
+| Role akun | Email | Password |
+| :--- | :--- | :--- |
+| Admin | azminaja435@gmail.com | prabroro |
+
