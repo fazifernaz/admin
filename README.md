@@ -21,7 +21,7 @@ Setelah database `db_nemukos1` siap, ikuti langkah berikut untuk memasang file k
    This PC > Windows (C:) > laragon > www
    ```
 2. Buat folder baru di dalam `C:\laragon\www\` dengan nama **`admin`** (sehingga path lengkapnya menjadi `This PC > Windows C:\laragon\www\admin`).
-3.Kembali ke halaman utama repositori **[`fazifernaz/admin`](https://github.com/fazifernaz/admin)**, klik tombol hijau **`<> Code`** lalu klik logo **Download**, notes: download semua file meliputi:
+3. Kembali ke halaman utama repositori **[`fazifernaz/admin`](https://github.com/fazifernaz/admin)**, klik tombol hijau **`<> Code`** lalu klik logo **Download**, notes: download semua file meliputi:
    * **[index.php](https://github.com/fazifernaz/admin/blob/main/index.php)**
 
    * **[login.php](https://github.com/fazifernaz/admin/blob/main/login.php)** & **[logout.php](https://github.com/fazifernaz/admin/blob/main/logout.php)**
